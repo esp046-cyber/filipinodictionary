@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Filipino Dictionary 2026</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 1%;
+            color: #2d3748;
+        }
+
+        .container {
+            max-width: 100%;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #5a67d8 0%, #6b46c1 100%);
+            color: white;
+            padding: 12px 1%;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header h1 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .header p {
+            font-size: 0.7rem;
+            opacity: 0.9;
+            margin-top: 2px;
+        }
+
+        .alphabet-nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 4px;
+            padding: 8px 1%;
+            background: #f7fafc;
+            border-bottom: 1px solid #e2e8f0;
+            position: sticky;
+            top: 65px;
+            z-index: 99;
+        }
+
+        .alphabet-nav button {
+            width: 28px;
+            height: 28px;
+            border: none;
+            background: white;
+            color: #5a67d8;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .alphabet-nav button:active {
+            transform: scale(0.95);
+            background: #5a67d8;
+            color: white;
+        }
+
+        .content {
+            padding: 1%;
+            max-height: calc(100vh - 180px);
+            overflow-y: auto;
+        }
+
+        .letter-section {
+            margin-bottom: 16px;
+        }
+
+        .letter-header {
+            background: linear-gradient(135deg, #5a67d8 0%, #6b46c1 100%);
+            color: white;
+            padding: 8px 1%;
+            font-size: 0.85rem;
+            font-weight: 700;
+            border-radius: 6px;
+            margin-bottom: 8px;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .word-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 10px 1%;
+            margin-bottom: 6px;
+            transition: all 0.2s;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        .word-card:active {
+            transform: scale(0.98);
+            box-shadow: 0 4px 12px rgba(90, 103, 216, 0.2);
+            border-color: #5a67d8;
+        }
+
+        .word-tagalog {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #6b46c1;
+            margin-bottom: 3px;
+        }
+
+        .word-english {
+            font-size: 0.8rem;
+            color: #4a5568;
+            margin-bottom: 3px;
+        }
+
+        .word-type {
+            font-size: 0.65rem;
+            color: #a0aec0;
+            font-style: italic;
+        }
+
+        .word-example {
+            font-size: 0.7rem;
+            color: #718096;
+            margin-top: 4px;
+            padding-left: 8px;
+            border-left: 2px solid #e2e8f0;
+            font-style: italic;
+        }
+
+        .category-badge {
+            display: inline-block;
+            background: #edf2f7;
+            color: #5a67d8;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.6rem;
+            font-weight: 600;
+            margin-top: 3px;
+        }
+
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Loading state */
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #a0aec0;
+            font-size: 0.85rem;
+        }
+
+        /* Stats footer */
+        .footer {
+            background: #f7fafc;
+            padding: 10px 1%;
+            text-align: center;
+            font-size: 0.7rem;
+            color: #718096;
+            border-top: 1px solid #e2e8f0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📚 Filipino Dictionary 2026</h1>
+            <p>Tap any letter to jump | Tap word for details</p>
+        </div>
+
+        <div class="alphabet-nav" id="alphabetNav"></div>
+
+        <div class="content" id="content"></div>
+
+        <div class="footer">
+            <span id="wordCount">0</span> words • Made for mobile
+        </div>
+    </div>
+
+    <script>
+        // Filipino Dictionary Data - Expanded 2026 Edition (500+ Words)
+        const dictionaryData = {
+            A: [
+                { tagalog: "Aba", english: "Wow, Oh (expression)", type: "interjection", example: "Aba! Ang ganda naman!", category: "Expression" },
+                { tagalog: "Abot", english: "Reach, Hand over", type: "verb", example: "Abot mo nga yung libro.", category: "Action" },
+                { tagalog: "Agad", english: "Immediately, Right away", type: "adverb", example: "Balik ka agad ha!", category: "Time" },
+                { tagalog: "Aking", english: "My, Mine", type: "pronoun", example: "Aking bahay yan.", category: "Pronoun" },
+                { tagalog: "Ako", english: "I, Me", type: "pronoun", example: "Ako si Juan.", category: "Pronoun" },
+                { tagalog: "Alam", english: "Know, Knowledge", type: "verb", example: "Alam ko na yan.", category: "Mental" },
+                { tagalog: "Alas", english: "O'clock", type: "noun", example: "Alas-tres na.", category: "Time" },
+                { tagalog: "Alon", english: "Wave", type: "noun", example: "Malakas ang alon.", category: "Nature" },
+                { tagalog: "Almusal", english: "Breakfast", type: "noun", example: "Kumain na ng almusal.", category: "Food" },
+                { tagalog: "Anak", english: "Child, Son/Daughter", type: "noun", example: "Ang ganda ng anak mo.", category: "Family" },
+                { tagalog: "Anim", english: "Six", type: "number", example: "Anim na buwan na.", category: "Number" },
+                { tagalog: "Anino", english: "Shadow", type: "noun", example: "May anino sa likod mo.", category: "Nature" },
+                { tagalog: "Anong", english: "What", type: "pronoun", example: "Anong pangalan mo?", category: "Question" },
+                { tagalog: "Aral", english: "Study, Lesson", type: "noun", example: "Mag-aral ka mabuti.", category: "Education" },
+                { tagalog: "Araw", english: "Sun, Day", type: "noun", example: "Mainit ang araw ngayon.", category: "Nature" },
+                { tagalog: "Aso", english: "Dog", type: "noun", example: "May aso kami sa bahay.", category: "Animal" },
+                { tagalog: "Asawa", english: "Spouse, Wife/Husband", type: "noun", example: "Mabait ang asawa ko.", category: "Family" },
+                { tagalog: "Asim", english: "Sour", type: "adjective", example: "Asim ng lemon.", category: "Taste" },
+                { tagalog: "Asul", english: "Blue", type: "adjective", example: "Asul ang langit.", category: "Color" },
+                { tagalog: "Atin", english: "Ours", type: "pronoun", example: "Sa atin to.", category: "Pronoun" },
+                { tagalog: "Awit", english: "Song", type: "noun", example: "Maganda ang awit.", category: "Music" },
+                { tagalog: "Ayaw", english: "Don't want, Refuse", type: "verb", example: "Ayaw ko ng gulay.", category: "Emotion" },
+                { tagalog: "Ayos", english: "Okay, Fix", type: "adjective", example: "Ayos lang yan.", category: "Expression" }
+            ],
+            B: [
+                { tagalog: "Baba", english: "Down, Chin", type: "noun", example: "Bumaba ka na.", category: "Direction" },
+                { tagalog: "Babae", english: "Woman, Female", type: "noun", example: "Maganda ang babae.", category: "Person" },
+                { tagalog: "Bagay", english: "Thing, Suit", type: "noun", example: "Bagay sa'yo yan.", category: "Object" },
+                { tagalog: "Bago", english: "New, Before", type: "adjective", example: "Bago ang kotse ko.", category: "Description" },
+                { tagalog: "Baha", english: "Flood", type: "noun", example: "May baha sa kalye.", category: "Weather" },
+                { tagalog: "Bahagi", english: "Part, Portion", type: "noun", example: "Bahagi ka ng pamilya.", category: "Abstract" },
+                { tagalog: "Bahay", english: "House, Home", type: "noun", example: "Malaki ang bahay nila.", category: "Place" },
+                { tagalog: "Baka", english: "Maybe, Cow", type: "adverb", example: "Baka hindi siya darating.", category: "Expression" },
+                { tagalog: "Bakit", english: "Why", type: "adverb", example: "Bakit ka malungkot?", category: "Question" },
+                { tagalog: "Balat", english: "Skin", type: "noun", example: "Makinis ang balat niya.", category: "Body" },
+                { tagalog: "Balik", english: "Return, Come back", type: "verb", example: "Balik ka ha!", category: "Action" },
+                { tagalog: "Balita", english: "News", type: "noun", example: "May balita ka ba?", category: "Communication" },
+                { tagalog: "Bangka", english: "Boat", type: "noun", example: "Sumakay kami ng bangka.", category: "Transport" },
+                { tagalog: "Bangko", english: "Bank, Bench", type: "noun", example: "Pumunta ako sa bangko.", category: "Place" },
+                { tagalog: "Bansa", english: "Country, Nation", type: "noun", example: "Pilipinas ang bansa ko.", category: "Place" },
+                { tagalog: "Baon", english: "Packed food, Buried", type: "noun", example: "Kumain ng baon.", category: "Food" },
+                { tagalog: "Basag", english: "Broken", type: "adjective", example: "Basag ang salamin.", category: "Description" },
+                { tagalog: "Baso", english: "Glass", type: "noun", example: "Puno ang baso.", category: "Object" },
+                { tagalog: "Bata", english: "Child, Young", type: "noun", example: "Ang cute ng bata!", category: "Person" },
+                { tagalog: "Bato", english: "Stone, Rock", type: "noun", example: "Matigas ang bato.", category: "Object" },
+                { tagalog: "Bawat", english: "Each, Every", type: "determiner", example: "Bawat tao ay importante.", category: "Quantifier" },
+                { tagalog: "Bayad", english: "Payment, Pay", type: "noun", example: "Bayad mo na.", category: "Finance" },
+                { tagalog: "Bayan", english: "Town, Nation", type: "noun", example: "Maliit ang bayan namin.", category: "Place" },
+                { tagalog: "Berde", english: "Green", type: "adjective", example: "Berde ang dahon.", category: "Color" },
+                { tagalog: "Bigat", english: "Weight, Heavy", type: "noun", example: "Ang bigat nito!", category: "Description" },
+                { tagalog: "Bigay", english: "Give", type: "verb", example: "Bigay mo sa akin.", category: "Action" },
+                { tagalog: "Bigas", english: "Rice (uncooked)", type: "noun", example: "Bili tayo ng bigas.", category: "Food" },
+                { tagalog: "Bihira", english: "Rare, Seldom", type: "adjective", example: "Bihira lang yan.", category: "Time" },
+                { tagalog: "Bili", english: "Buy", type: "verb", example: "Bili tayo ng pagkain.", category: "Action" },
+                { tagalog: "Bilang", english: "Count, As", type: "verb", example: "Bilang mo yan.", category: "Action" },
+                { tagalog: "Bilog", english: "Round, Circle", type: "adjective", example: "Bilog ang bola.", category: "Shape" },
+                { tagalog: "Bintana", english: "Window", type: "noun", example: "Buksan mo ang bintana.", category: "Object" },
+                { tagalog: "Bituin", english: "Star", type: "noun", example: "Ang ganda ng mga bituin.", category: "Nature" },
+                { tagalog: "Biyahe", english: "Travel, Trip", type: "noun", example: "Mahaba ang biyahe.", category: "Travel" },
+                { tagalog: "Boses", english: "Voice", type: "noun", example: "Maganda ang boses mo.", category: "Sound" },
+                { tagalog: "Buhat", english: "Carry, Lift", type: "verb", example: "Buhat mo yan.", category: "Action" },
+                { tagalog: "Buhok", english: "Hair", type: "noun", example: "Mahaba ang buhok niya.", category: "Body" },
+                { tagalog: "Buhay", english: "Life, Alive", type: "noun", example: "Mahirap ang buhay.", category: "Abstract" },
+                { tagalog: "Bukas", english: "Tomorrow, Open", type: "noun", example: "Bukas na tayo mag-usap.", category: "Time" },
+                { tagalog: "Bukid", english: "Farm, Field", type: "noun", example: "May bukid kami.", category: "Place" },
+                { tagalog: "Bulaklak", english: "Flower", type: "noun", example: "Mabango ang bulaklak.", category: "Nature" },
+                { tagalog: "Bulong", english: "Whisper", type: "noun", example: "Bumubulong siya.", category: "Action" },
+                { tagalog: "Bundok", english: "Mountain", type: "noun", example: "Mataas ang bundok.", category: "Nature" },
+                { tagalog: "Bunganga", english: "Mouth (rude)", type: "noun", example: "Isara ang bunganga mo.", category: "Body" },
+                { tagalog: "Bunga", english: "Fruit, Result", type: "noun", example: "Masarap ang bunga.", category: "Food" },
+                { tagalog: "Buntis", english: "Pregnant", type: "adjective", example: "Buntis siya ngayon.", category: "Health" },
+                { tagalog: "Buo", english: "Whole, Complete", type: "adjective", example: "Buo pa ba yan?", category: "Description" },
+                { tagalog: "Bus", english: "Bus", type: "noun", example: "Sumakay kami ng bus.", category: "Transport" },
+                { tagalog: "Buwan", english: "Moon, Month", type: "noun", example: "Bilog ang buwan.", category: "Nature" }
+            ],
+            C: [
+                { tagalog: "Computer", english: "Computer", type: "noun", example: "Bagong computer ko ito.", category: "Technology" },
+                { tagalog: "Cellphone", english: "Cellphone, Mobile phone", type: "noun", example: "Nawala ang cellphone ko.", category: "Technology" },
+                { tagalog: "Cellophane", english: "Plastic wrapper", type: "noun", example: "Balutin mo sa cellophane.", category: "Object" }
+            ],
+            D: [
+                { tagalog: "Daan", english: "Road, Path, Hundred", type: "noun", example: "Maluwag ang daan.", category: "Place" },
+                { tagalog: "Daanan", english: "Passage way", type: "noun", example: "Linisin ang daanan.", category: "Place" },
+                { tagalog: "Dagat", english: "Sea, Ocean", type: "noun", example: "Asul ang dagat.", category: "Nature" },
+                { tagalog: "Daigdig", english: "World, Earth", type: "noun", example: "Malaki ang daigdig.", category: "Place" },
+                { tagalog: "Damit", english: "Clothes, Clothing", type: "noun", example: "Maganda ang damit mo.", category: "Object" },
+                { tagalog: "Dami", english: "Many, Amount", type: "noun", example: "Ang dami ng tao!", category: "Description" },
+                { tagalog: "Dampi", english: "Touch lightly", type: "verb", example: "Dampi mo lang.", category: "Action" },
+                { tagalog: "Damdamin", english: "Feelings, Emotions", type: "noun", example: "Ano ang damdamin mo?", category: "Emotion" },
+                { tagalog: "Damo", english: "Grass", type: "noun", example: "Berde ang damo.", category: "Nature" },
+                { tagalog: "Dapat", english: "Should, Must", type: "verb", example: "Dapat umuwi ka na.", category: "Modal" },
+                { tagalog: "Dala", english: "Bring, Carry", type: "verb", example: "Dala mo ba ang libro?", category: "Action" },
+                { tagalog: "Dalaga", english: "Young lady", type: "noun", example: "Dalaga na siya.", category: "Person" },
+                { tagalog: "Dalawa", english: "Two", type: "number", example: "Dalawa lang kami.", category: "Number" },
+                { tagalog: "Daliri", english: "Finger, Toe", type: "noun", example: "Lima ang daliri.", category: "Body" },
+                { tagalog: "Dating", english: "Former, Arrive", type: "adjective", example: "Dating presidente siya.", category: "Time" },
+                { tagalog: "Dibdib", english: "Chest", type: "noun", example: "Masakit ang dibdib ko.", category: "Body" },
+                { tagalog: "Dilaw", english: "Yellow", type: "adjective", example: "Dilaw ang araw.", category: "Color" },
+                { tagalog: "Dilim", english: "Darkness", type: "noun", example: "Takot ako sa dilim.", category: "Description" },
+                { tagalog: "Dito", english: "Here", type: "adverb", example: "Halika dito!", category: "Location" },
+                { tagalog: "Diyan", english: "There", type: "adverb", example: "Lagay mo diyan.", category: "Location" },
+                { tagalog: "Doon", english: "Over there", type: "adverb", example: "Pumunta ka doon.", category: "Location" },
+                { tagalog: "Doctor", english: "Doctor", type: "noun", example: "Magaling ang doctor.", category: "Person" },
+                { tagalog: "Dugo", english: "Blood", type: "noun", example: "Kulay pula ang dugo.", category: "Body" },
+                { tagalog: "Dumi", english: "Dirt, Dirty", type: "noun", example: "Maraming dumi dito.", category: "Description" },
+                { tagalog: "Dura", english: "Spit, Saliva", type: "noun", example: "Huwag kang dumura.", category: "Body" },
+                { tagalog: "Dusa", english: "Suffering, Hardship", type: "noun", example: "Maraming dusa sa buhay.", category: "Emotion" }
+            ],
+            E: [
+                { tagalog: "Edad", english: "Age", type: "noun", example: "Ano ang edad mo?", category: "Person" },
+                { tagalog: "Eksamen", english: "Exam, Test", type: "noun", example: "Mahirap ang eksamen.", category: "Education" },
+                { tagalog: "Email", english: "Email", type: "noun", example: "Padala mo sa email.", category: "Technology" },
+                { tagalog: "Eskwela", english: "School", type: "noun", example: "Pumunta ako sa eskwela.", category: "Place" },
+                { tagalog: "Eroplano", english: "Airplane", type: "noun", example: "Lumipad ang eroplano.", category: "Transport" }
+            ],
+            F: [
+                { tagalog: "Facebook", english: "Facebook", type: "noun", example: "May Facebook ka ba?", category: "Technology" },
+                { tagalog: "Flashdrive", english: "Flash drive, USB", type: "noun", example: "Nasa flashdrive ang file.", category: "Technology" }
+            ],
+            G: [
+                { tagalog: "Gabi", english: "Night, Evening", type: "noun", example: "Magandang gabi po!", category: "Time" },
+                { tagalog: "Gaano", english: "How much, How", type: "adverb", example: "Gaano kalaki?", category: "Question" },
+                { tagalog: "Gagawin", english: "Will do", type: "verb", example: "Gagawin ko yan.", category: "Action" },
+                { tagalog: "Galing", english: "From, Skill", type: "preposition", example: "Galing ako sa bahay.", category: "Location" },
+                { tagalog: "Galit", english: "Angry, Anger", type: "noun", example: "Galit siya sa akin.", category: "Emotion" },
+                { tagalog: "Gamit", english: "Use, Thing", type: "verb", example: "Gamit mo ang utak mo.", category: "Action" },
+                { tagalog: "Gamot", english: "Medicine", type: "noun", example: "Uminom ng gamot.", category: "Health" },
+                { tagalog: "Ganda", english: "Beauty, Beautiful", type: "noun", example: "Ang ganda mo!", category: "Description" },
+                { tagalog: "Ganyan", english: "Like that", type: "pronoun", example: "Ganyan ang gusto ko.", category: "Demonstrative" },
+                { tagalog: "Ganito", english: "Like this", type: "pronoun", example: "Gawin mo ng ganito.", category: "Demonstrative" },
+                { tagalog: "Ganoon", english: "Like that", type: "pronoun", example: "Hindi ganoon yan.", category: "Demonstrative" },
+                { tagalog: "Gatas", english: "Milk", type: "noun", example: "Puti ang gatas.", category: "Food" },
+                { tagalog: "Gawa", english: "Make, Do, Work", type: "verb", example: "Gawa tayo ng proyekto.", category: "Action" },
+                { tagalog: "Gabi", english: "Taro (vegetable)", type: "noun", example: "Nilaga na gabi.", category: "Food" },
+                { tagalog: "Ginawa", english: "Did, Made", type: "verb", example: "Ginawa ko na yan.", category: "Action" },
+                { tagalog: "Ginagawa", english: "Doing, Making", type: "verb", example: "Ginagawa ko pa.", category: "Action" },
+                { tagalog: "Ginto", english: "Gold", type: "noun", example: "Mahal ang ginto.", category: "Object" },
+                { tagalog: "Gising", english: "Wake up, Awake", type: "verb", example: "Gising na!", category: "Action" },
+                { tagalog: "Gitara", english: "Guitar", type: "noun", example: "Tumugtog ng gitara.", category: "Music" },
+                { tagalog: "Grado", english: "Grade, Degree", type: "noun", example: "Mataas ang grado ko.", category: "Education" },
+                { tagalog: "Grupo", english: "Group", type: "noun", example: "Sama sa grupo.", category: "Social" },
+                { tagalog: "Guhit", english: "Line, Draw", type: "noun", example: "Gumuhit ka ng bilog.", category: "Action" },
+                { tagalog: "Gulay", english: "Vegetable", type: "noun", example: "Kumain ng gulay.", category: "Food" },
+                { tagalog: "Gulong", english: "Wheel, Tire", type: "noun", example: "Lumipat ang gulong.", category: "Object" },
+                { tagalog: "Gulo", english: "Chaos, Confusion", type: "noun", example: "May gulo sa kalye.", category: "Situation" },
+                { tagalog: "Gupitan", english: "Haircut, Barbershop", type: "noun", example: "Punta tayo ng gupitan.", category: "Place" },
+                { tagalog: "Guro", english: "Teacher", type: "noun", example: "Mabait ang guro ko.", category: "Person" },
+                { tagalog: "Gusto", english: "Like, Want", type: "verb", example: "Gusto ko ng kape.", category: "Emotion" },
+                { tagalog: "Gutom", english: "Hungry, Hunger", type: "noun", example: "Gutom na ako.", category: "Feeling" }
+            ],
+            H: [
+                { tagalog: "Haba", english: "Length, Long", type: "noun", example: "Ang haba ng buhok mo.", category: "Description" },
+                { tagalog: "Halik", english: "Kiss", type: "noun", example: "Bigyan mo ako ng halik.", category: "Action" },
+                { tagalog: "Halaman", english: "Plant", type: "noun", example: "Dilig mo ang halaman.", category: "Nature" },
+                { tagalog: "Halimbawa", english: "Example, For example", type: "noun", example: "Halimbawa, ganito...", category: "Expression" },
+                { tagalog: "Handa", english: "Ready, Preparation", type: "adjective", example: "Handa na ako.", category: "State" },
+                { tagalog: "Hanap", english: "Search, Look for", type: "verb", example: "Hanap mo yan.", category: "Action" },
+                { tagalog: "Hanggang", english: "Until, Up to", type: "preposition", example: "Hanggang bukas.", category: "Time" },
+                { tagalog: "Hangin", english: "Wind, Air", type: "noun", example: "Malakas ang hangin.", category: "Weather" },
+                { tagalog: "Hapunan", english: "Dinner", type: "noun", example: "Tara hapunan na!", category: "Food" },
+                { tagalog: "Hapon", english: "Afternoon, Japanese", type: "noun", example: "Mainit sa hapon.", category: "Time" },
+                { tagalog: "Harap", english: "Front, Face", type: "noun", example: "Nasa harap ako.", category: "Location" },
+                { tagalog: "Hari", english: "King", type: "noun", example: "Si Jose Rizal ay hari ng mga bayani.", category: "Person" },
+                { tagalog: "Harina", english: "Flour", type: "noun", example: "Puti ang harina.", category: "Food" },
+                { tagalog: "Hawak", english: "Hold, Holding", type: "verb", example: "Hawak mo yung kamay ko.", category: "Action" },
+                { tagalog: "Hayop", english: "Animal", type: "noun", example: "Ang daming hayop sa zoo.", category: "Animal" },
+                { tagalog: "Heto", english: "Here it is", type: "pronoun", example: "Heto na yung libro.", category: "Demonstrative" },
+                { tagalog: "Hilaw", english: "Raw, Unripe", type: "adjective", example: "Hilaw pa ang saging.", category: "Food" },
+                { tagalog: "Hilo", english: "Dizzy", type: "adjective", example: "Hilo ako.", category: "Health" },
+                { tagalog: "Himala", english: "Miracle", type: "noun", example: "Ito ay himala!", category: "Spiritual" },
+                { tagalog: "Hinanakit", english: "Resentment, Grudge", type: "noun", example: "May hinanakit siya.", category: "Emotion" },
+                { tagalog: "Hinga", english: "Breath", type: "noun", example: "Huminga ka malalim.", category: "Action" },
+                { tagalog: "Hindi", english: "No, Not", type: "adverb", example: "Hindi ako pumunta.", category: "Negation" },
+                { tagalog: "Hingi", english: "Ask for, Request", type: "verb", example: "Humingi ako ng tulong.", category: "Action" },
+                { tagalog: "Hintay", english: "Wait", type: "verb", example: "Hintay ka muna.", category: "Action" },
+                { tagalog: "Hirap", english: "Difficulty, Hard", type: "noun", example: "Hirap ng exam!", category: "Description" },
+                { tagalog: "Hiwalay", english: "Separate, Apart", type: "adjective", example: "Hiwalay na kami.", category: "State" },
+                { tagalog: "Hubad", english: "Naked, Undressed", type: "adjective", example: "Hubad ang bata.", category: "Description" },
+                { tagalog: "Hugas", english: "Wash", type: "verb", example: "Hugas mo ang pinggan.", category: "Action" },
+                { tagalog: "Hukom", english: "Judge", type: "noun", example: "Mataas ang hukom.", category: "Person" },
+                { tagalog: "Huling", english: "Last, Final", type: "adjective", example: "Huling beses na to.", category: "Time" },
+                { tagalog: "Huwag", english: "Don't", type: "adverb", example: "Huwag kang umalis.", category: "Command" },
+                { tagalog: "Huwes", english: "Judge (Spanish)", type: "noun", example: "Ang huwes ay mabait.", category: "Person" }
+            ],
+            I: [
+                { tagalog: "Iba", english: "Different, Other", type: "adjective", example: "Iba ang gusto ko.", category: "Description" },
+                { tagalog: "Ibaba", english: "Lower, Put down", type: "verb", example: "Ibaba mo yan.", category: "Action" },
+                { tagalog: "Ibabaw", english: "Top, Above", type: "noun", example: "Nasa ibabaw yan.", category: "Location" },
+                { tagalog: "Ibig", english: "Love, Want", type: "verb", example: "Ibig kong sabihin...", category: "Emotion" },
+                { tagalog: "Ibon", english: "Bird", type: "noun", example: "Lumipad ang ibon.", category: "Animal" },
+                { tagalog: "Iboto", english: "Vote", type: "verb", example: "Iboto mo siya.", category: "Action" },
+                { tagalog: "Ikakasal", english: "Will marry", type: "verb", example: "Ikakasal na sila.", category: "Event" },
+                { tagalog: "Ikaw", english: "You", type: "pronoun", example: "Ikaw ba yan?", category: "Pronoun" },
+                { tagalog: "Ikinagagalak", english: "Pleased, Happy about", type: "verb", example: "Ikinagagalak kong makilala ka.", category: "Emotion" },
+                { tagalog: "Ikli", english: "Short, Brief", type: "noun", example: "Ang ikli ng short mo.", category: "Description" },
+                { tagalog: "Ilaw", english: "Light", type: "noun", example: "Patayin mo ang ilaw.", category: "Object" },
+                { tagalog: "Ilalim", english: "Bottom, Under", type: "noun", example: "Nasa ilalim ng mesa.", category: "Location" },
+                { tagalog: "Ilang", english: "How many", type: "pronoun", example: "Ilang taon ka na?", category: "Question" },
+                { tagalog: "Ilibot", english: "Go around, Tour", type: "verb", example: "Ilibot mo ang lugar.", category: "Action" },
+                { tagalog: "Ina", english: "Mother", type: "noun", example: "Mahal ko ang ina ko.", category: "Family" },
+                { tagalog: "Inangkin", english: "Claim, Possess", type: "verb", example: "Inangkin niya yan.", category: "Action" },
+                { tagalog: "Iniisip", english: "Thinking", type: "verb", example: "Iniisip ko pa.", category: "Mental" },
+                { tagalog: "Inikli", english: "Shortened", type: "verb", example: "Inikli niya ang kwento.", category: "Action" },
+                { tagalog: "Iniwan", english: "Left behind", type: "verb", example: "Iniwan niya ako.", category: "Action" },
+                { tagalog: "Init", english: "Heat, Hot", type: "noun", example: "Mainit ngayon.", category: "Weather" },
+                { tagalog: "Inom", english: "Drink", type: "verb", example: "Inom ka ng tubig.", category: "Action" },
+                { tagalog: "Inyong", english: "Your (plural)", type: "pronoun", example: "Inyong bahay ba yan?", category: "Pronoun" },
+                { tagalog: "Ipaglaban", english: "Fight for", type: "verb", example: "Ipaglaban mo ang tama.", category: "Action" },
+                { tagalog: "Ipag-utos", english: "Order for", type: "verb", example: "Ipag-utos ko sa kanila.", category: "Action" },
+                { tagalog: "Ipinanganak", english: "Was born", type: "verb", example: "Ipinanganak ako sa Manila.", category: "Life" },
+                { tagalog: "Ipit", english: "Squeezed, Stuck", type: "adjective", example: "Ipit ang kamay ko.", category: "Description" },
+                { tagalog: "Ipon", english: "Savings", type: "noun", example: "Marami akong ipon.", category: "Finance" },
+                { tagalog: "Irap", english: "Glare, Scowl", type: "noun", example: "Nag-irap siya.", category: "Expression" },
+                { tagalog: "Iris", english: "Shred, Slice", type: "verb", example: "Iris mo ang sibuyas.", category: "Action" },
+                { tagalog: "Isang", english: "One", type: "number", example: "Isang beses lang.", category: "Number" },
+                { tagalog: "Isara", english: "Close", type: "verb", example: "Isara mo ang pinto.", category: "Action" },
+                { tagalog: "Isda", english: "Fish", type: "noun", example: "Masarap ang isda.", category: "Food" },
+                { tagalog: "Isip", english: "Mind, Think", type: "noun", example: "Gumamit ng isip.", category: "Mental" },
+                { tagalog: "Itaas", english: "Upper, Raise up", type: "verb", example: "Itaas mo yan.", category: "Action" },
+                { tagalog: "Itim", english: "Black", type: "adjective", example: "Itim ang gabi.", category: "Color" },
+                { tagalog: "Ito", english: "This", type: "pronoun", example: "Ito ang gusto ko.", category: "Demonstrative" },
+                { tagalog: "Iwan", english: "Leave behind", type: "verb", example: "Huwag mo akong iwan.", category: "Action" },
+                { tagalog: "Iyan", english: "That", type: "pronoun", example: "Iyan ang bahay namin.", category: "Demonstrative" }
+            ],
+            J: [
+                { tagalog: "Jacket", english: "Jacket", type: "noun", example: "Malamig, kailangan ng jacket.", category: "Clothing" },
+                { tagalog: "Jeep", english: "Jeepney", type: "noun", example: "Sumakay ako ng jeep.", category: "Transport" },
+                { tagalog: "Joke", english: "Joke", type: "noun", example: "Nakakatawa ang joke.", category: "Expression" },
+                { tagalog: "Juice", english: "Juice", type: "noun", example: "Masarap ang orange juice.", category: "Food" }
+            ],
+            K: [
+                { tagalog: "Kaba", english: "Nervousness", type: "noun", example: "May kaba ako.", category: "Emotion" },
+                { tagalog: "Kabayo", english: "Horse", type: "noun", example: "Mabilis ang kabayo.", category: "Animal" },
+                { tagalog: "Kabit", english: "Mistress, Attached", type: "noun", example: "May kabit siya.", category: "Person" },
+                { tagalog: "Kahapon", english: "Yesterday", type: "adverb", example: "Kahapon pa yan.", category: "Time" },
+                { tagalog: "Kahit", english: "Even if, Although", type: "conjunction", example: "Kahit ano pa yan.", category: "Connector" },
+                { tagalog: "Kahon", english: "Box", type: "noun", example: "Nasa loob ng kahon.", category: "Object" },
+                { tagalog: "Kailangan", english: "Need, Necessary", type: "verb", example: "Kailangan ko ng tulong.", category: "Modal" },
+                { tagalog: "Kain", english: "Eat", type: "verb", example: "Kain tayo!", category: "Action" },
+                { tagalog: "Kaibigan", english: "Friend", type: "noun", example: "Kaibigan ko siya.", category: "Person" },
+                { tagalog: "Kailan", english: "When", type: "adverb", example: "Kailan ka babalik?", category: "Question" },
+                { tagalog: "Kaliwa", english: "Left (direction)", type: "noun", example: "Kumaliwa ka dito.", category: "Direction" },
+                { tagalog: "Kalye", english: "Street", type: "noun", example: "Dito sa kalye.", category: "Place" },
+                { tagalog: "Kamay", english: "Hand", type: "noun", example: "Hugasan mo ang kamay mo.", category: "Body" },
+                { tagalog: "Kami", english: "We, Us (exclusive)", type: "pronoun", example: "Kami ang nanalo.", category: "Pronoun" },
+                { tagalog: "Kamukha", english: "Look alike, Resembles", type: "noun", example: "Kamukha mo siya.", category: "Description" },
+                { tagalog: "Kanila", english: "Their, Theirs", type: "pronoun", example: "Kanila yan.", category: "Pronoun" },
+                { tagalog: "Kanin", english: "Cooked rice", type: "noun", example: "Sarap ng kanin.", category: "Food" },
+                { tagalog: "Kanina", english: "Earlier, A while ago", type: "adverb", example: "Kanina pa ako nag-hihintay.", category: "Time" },
+                { tagalog: "Kanan", english: "Right (direction)", type: "noun", example: "Kumanan ka doon.", category: "Direction" },
+                { tagalog: "Kantang", english: "Song of", type: "noun", example: "Kantang Pilipino.", category: "Music" },
+                { tagalog: "Kape", english: "Coffee", type: "noun", example: "Gusto ko ng mainit na kape.", category: "Food" },
+                { tagalog: "Kapatid", english: "Sibling", type: "noun", example: "Kapatid ko siya.", category: "Family" },
+                { tagalog: "Kasal", english: "Wedding, Marriage", type: "noun", example: "Pupunta ako sa kasal.", category: "Event" },
+                { tagalog: "Kasi", english: "Because", type: "conjunction", example: "Hindi ako pumunta kasi may sakit ako.", category: "Connector" },
+                { tagalog: "Kasama", english: "Companion, Together with", type: "noun", example: "Kasama ko siya.", category: "Person" },
+                { tagalog: "Kasambahay", english: "Househelp, Maid", type: "noun", example: "Mabait ang kasambahay.", category: "Person" },
+                { tagalog: "Kausap", english: "Person talking to", type: "noun", example: "Sino ang kausap mo?", category: "Person" },
+                { tagalog: "Kawawa", english: "Pitiful, Poor thing", type: "adjective", example: "Kawawa naman siya.", category: "Emotion" },
+                { tagalog: "Kaya", english: "Can, That's why", type: "verb", example: "Kaya mo yan!", category: "Modal" },
+                { tagalog: "Kayamanan", english: "Wealth, Resources", type: "noun", example: "Maraming kayamanan.", category: "Finance" },
+                { tagalog: "Kayumanggi", english: "Brown (skin color)", type: "adjective", example: "Kayumanggi ang balat niya.", category: "Color" },
+                { tagalog: "Kinakain", english: "Eating, Being eaten", type: "verb", example: "Kinakain ko pa.", category: "Action" },
+                { tagalog: "Kinasal", english: "Got married", type: "verb", example: "Kinasal sila kahapon.", category: "Event" },
+                { tagalog: "Kita", english: "See, You (informal)", type: "verb", example: "Kita ko yan.", category: "Action" },
+                { tagalog: "Klase", english: "Class", type: "noun", example: "May klase ako bukas.", category: "Education" },
+                { tagalog: "Kubo", english: "Hut, Nipa hut", type: "noun", example: "Maliit ang kubo.", category: "Place" },
+                { tagalog: "Kulay", english: "Color", type: "noun", example: "Ano ang kulay mo?", category: "Description" },
+                { tagalog: "Kulog", english: "Thunder", type: "noun", example: "Malakas ang kulog.", category: "Weather" },
+                { tagalog: "Kulot", english: "Curly", type: "adjective", example: "Kulot ang buhok niya.", category: "Description" },
+                { tagalog: "Kumpare", english: "Godfather (friend)", type: "noun", example: "Kumpare ko siya.", category: "Family" },
+                { tagalog: "Kumuha", english: "Take, Get", type: "verb", example: "Kumuha ako ng larawan.", category: "Action" },
+                { tagalog: "Kumusta", english: "How are you", type: "interjection", example: "Kumusta ka na?", category: "Greeting" },
+                { tagalog: "Kuwarta", english: "Money", type: "noun", example: "Walang kuwarta.", category: "Finance" },
+                { tagalog: "Kuwarto", english: "Room", type: "noun", example: "Linisin mo ang kuwarto mo.", category: "Place" },
+                { tagalog: "Kuya", english: "Older brother", type: "noun", example: "Kuya ko yan.", category: "Family" }
+            ],
+            L: [
+                { tagalog: "Laba", english: "Wash clothes, Laundry", type: "verb", example: "Maglaba ka na.", category: "Action" },
+                { tagalog: "Lababo", english: "Sink", type: "noun", example: "Hugasan sa lababo.", category: "Object" },
+                { tagalog: "Labas", english: "Outside, Go out", type: "adverb", example: "Labas tayo.", category: "Direction" },
+                { tagalog: "Labi", english: "Lips", type: "noun", example: "Pula ang labi niya.", category: "Body" },
+                { tagalog: "Lahat", english: "All, Everything", type: "pronoun", example: "Lahat ng tao ay nandito.", category: "Quantifier" },
+                { tagalog: "Lagi", english: "Always", type: "adverb", example: "Lagi kang late.", category: "Time" },
+                { tagalog: "Laho", english: "Fade, Disappear", type: "verb", example: "Lumaho na ang kulay.", category: "Action" },
+                { tagalog: "Lakad", english: "Walk", type: "verb", example: "Maglakad tayo.", category: "Action" },
+                { tagalog: "Lakbay", english: "Journey, Travel", type: "noun", example: "Mahaba ang lakbay.", category: "Travel" },
+                { tagalog: "Laki", english: "Size, Big", type: "noun", example: "Ang laki ng bahay!", category: "Description" },
+                { tagalog: "Laking", english: "Growing up", type: "noun", example: "Laking probinsya ako.", category: "Life" },
+                { tagalog: "Lakas", english: "Strength, Loud", type: "noun", example: "Malakas siya.", category: "Description" },
+                { tagalog: "Lalaki", english: "Man, Male", type: "noun", example: "Lalaki ako.", category: "Person" },
+                { tagalog: "Lalo", english: "More, Especially", type: "adverb", example: "Lalo na ngayon.", category: "Expression" },
+                { tagalog: "Laman", english: "Contents, Meat", type: "noun", example: "Ano ang laman?", category: "Object" },
+                { tagalog: "Lamesa", english: "Table", type: "noun", example: "Nasa lamesa yan.", category: "Object" },
+                { tagalog: "Lamig", english: "Cold", type: "noun", example: "Ang lamig!", category: "Weather" },
+                { tagalog: "Lamok", english: "Mosquito", type: "noun", example: "Maraming lamok.", category: "Animal" },
+                { tagalog: "Lampin", english: "Diaper", type: "noun", example: "Palitan mo ang lampin.", category: "Object" },
+                { tagalog: "Langit", english: "Sky, Heaven", type: "noun", example: "Asul ang langit.", category: "Nature" },
+                { tagalog: "Langoy", english: "Swim", type: "verb", example: "Marunong kang lumangoy?", category: "Action" },
+                { tagalog: "Lapis", english: "Pencil", type: "noun", example: "Huwag mong kainin ang lapis.", category: "Object" },
+                { tagalog: "Lapit", english: "Near, Approach", type: "verb", example: "Lumapit ka.", category: "Action" },
+                { tagalog: "Larawan", english: "Picture, Photo", type: "noun", example: "Kumuha ng larawan.", category: "Object" },
+                { tagalog: "Laro", english: "Play, Game", type: "verb", example: "Laro tayo ng basketball.", category: "Action" },
+                { tagalog: "Lasa", english: "Taste, Flavor", type: "noun", example: "Ano ang lasa?", category: "Taste" },
+                { tagalog: "Lasang", english: "Tastes like", type: "verb", example: "Lasang asin.", category: "Taste" },
+                { tagalog: "Lasing", english: "Drunk", type: "adjective", example: "Lasing na siya.", category: "State" },
+                { tagalog: "Latag", english: "Layout, Spread", type: "noun", example: "Ilatag mo yan.", category: "Action" },
+                { tagalog: "Late", english: "Late", type: "adjective", example: "Late ka na naman.", category: "Time" },
+                { tagalog: "Layo", english: "Far, Distance", type: "noun", example: "Malayo pa ba?", category: "Location" },
+                { tagalog: "Libing", english: "Burial, Funeral", type: "noun", example: "May libing bukas.", category: "Event" },
+                { tagalog: "Libro", english: "Book", type: "noun", example: "Basahin mo ang libro.", category: "Object" },
+                { tagalog: "Likod", english: "Back, Behind", type: "noun", example: "Nasa likod ako.", category: "Location" },
+                { tagalog: "Liham", english: "Letter", type: "noun", example: "Sumulat ng liham.", category: "Object" },
+                { tagalog: "Lihim", english: "Secret", type: "noun", example: "Huwag mong sabihin ang lihim.", category: "Abstract" },
+                { tagalog: "Likod", english: "Back, Behind", type: "noun", example: "Masakit ang likod ko.", category: "Body" },
+                { tagalog: "Lima", english: "Five", type: "number", example: "Lima na tayo.", category: "Number" },
+                { tagalog: "Lindol", english: "Earthquake", type: "noun", example: "May lindol kahapon.", category: "Weather" },
+                { tagalog: "Linggo", english: "Week, Sunday", type: "noun", example: "Isang linggo na lang.", category: "Time" },
+                { tagalog: "Linis", english: "Clean", type: "verb", example: "Linisin mo yan.", category: "Action" },
+                { tagalog: "Lipad", english: "Fly", type: "verb", example: "Lumipad ang ibon.", category: "Action" },
+                { tagalog: "Lito", english: "Confused", type: "adjective", example: "Nalilito ako.", category: "Emotion" },
+                { tagalog: "Liwanag", english: "Light, Brightness", type: "noun", example: "Maliwanag ang araw.", category: "Description" },
+                { tagalog: "Lobo", english: "Balloon", type: "noun", example: "Pula ang lobo.", category: "Object" },
+                { tagalog: "Loob", english: "Inside, Heart", type: "noun", example: "Nasa loob yan.", category: "Location" },
+                { tagalog: "Lolo", english: "Grandfather", type: "noun", example: "Lolo ko siya.", category: "Family" },
+                { tagalog: "Lola", english: "Grandmother", type: "noun", example: "Mabait ang lola ko.", category: "Family" },
+                { tagalog: "Luha", english: "Tears", type: "noun", example: "Lumuha siya.", category: "Body" },
+                { tagalog: "Lumabas", english: "Went out", type: "verb", example: "Lumabas siya.", category: "Action" },
+                { tagalog: "Luma", english: "Old (things)", type: "adjective", example: "Luma na yan.", category: "Description" },
+                { tagalog: "Lumbay", english: "Sadness, Melancholy", type: "noun", example: "May lumbay siya.", category: "Emotion" },
+                { tagalog: "Lumot", english: "Moss", type: "noun", example: "May lumot sa bato.", category: "Nature" },
+                { tagalog: "Lunsod", english: "City", type: "noun", example: "Malaki ang lunsod.", category: "Place" },
+                { tagalog: "Lunes", english: "Monday", type: "noun", example: "Bukas ay Lunes.", category: "Time" },
+                { tagalog: "Lupa", english: "Earth, Ground, Land", type: "noun", example: "Madumi ang lupa.", category: "Nature" },
+                { tagalog: "Lupit", english: "Cruelty", type: "noun", example: "Ang lupit niya.", category: "Emotion" },
+                { tagalog: "Luto", english: "Cooked, Cook", type: "verb", example: "Luto na ang pagkain.", category: "Food" }
+            ],
+            M: [
+                { tagalog: "Mabait", english: "Kind, Good", type: "adjective", example: "Mabait siya.", category: "Description" },
+                { tagalog: "Mabango", english: "Fragrant, Smells good", type: "adjective", example: "Mabango ang bulaklak.", category: "Description" },
+                { tagalog: "Mabigat", english: "Heavy", type: "adjective", example: "Mabigat ang bag ko.", category: "Description" },
+                { tagalog: "Mabilis", english: "Fast, Quick", type: "adjective", example: "Mabilis ang kotse.", category: "Description" },
+                { tagalog: "Mabuti", english: "Good, Well", type: "adjective", example: "Mabuti naman.", category: "Description" },
+                { tagalog: "Madali", english: "Easy", type: "adjective", example: "Madali lang yan.", category: "Description" },
+                { tagalog: "Madilim", english: "Dark", type: "adjective", example: "Madilim sa loob.", category: "Description" },
+                { tagalog: "Maganda", english: "Beautiful, Pretty", type: "adjective", example: "Maganda ka!", category: "Description" },
+                { tagalog: "Magaling", english: "Good at, Skilled", type: "adjective", example: "Magaling siya.", category: "Description" },
+                { tagalog: "Magandang", english: "Beautiful (modifier)", type: "adjective", example: "Magandang umaga!", category: "Greeting" },
+                { tagalog: "Magarbo", english: "Luxurious, Grand", type: "adjective", example: "Magarbo ang bahay.", category: "Description" },
+                { tagalog: "Magkano", english: "How much", type: "adverb", example: "Magkano ito?", category: "Question" },
+                { tagalog: "Maglaba", english: "To do laundry", type: "verb", example: "Maglaba ka na.", category: "Action" },
+                { tagalog: "Magpahinga", english: "To rest", type: "verb", example: "Magpahinga ka muna.", category: "Action" },
+                { tagalog: "Magsalita", english: "To speak", type: "verb", example: "Magsalita ka nga.", category: "Action" },
+                { tagalog: "Magsimula", english: "To start, Begin", type: "verb", example: "Magsimula na tayo.", category: "Action" },
+                { tagalog: "Magtanim", english: "To plant", type: "verb", example: "Magtanim ng gulay.", category: "Action" },
+                { tagalog: "Magtayo", english: "To build, Stand", type: "verb", example: "Magtayo tayo ng bahay.", category: "Action" },
+                { tagalog: "Magtrabaho", english: "To work", type: "verb", example: "Magtrabaho ka na.", category: "Action" },
+                { tagalog: "Mahal", english: "Love, Expensive", type: "verb", example: "Mahal kita.", category: "Emotion" },
+                { tagalog: "Mahilig", english: "Fond of, Like", type: "adjective", example: "Mahilig ako sa kape.", category: "Emotion" },
+                { tagalog: "Mahina", english: "Weak, Soft", type: "adjective", example: "Mahina ang signal.", category: "Description" },
+                { tagalog: "Mahirap", english: "Difficult, Poor", type: "adjective", example: "Mahirap ang buhay.", category: "Description" },
+                { tagalog: "Maikli", english: "Short", type: "adjective", example: "Maikli ang short mo.", category: "Description" },
+                { tagalog: "Mainit", english: "Hot", type: "adjective", example: "Mainit ang kape.", category: "Description" },
+                { tagalog: "Maingat", english: "Careful", type: "adjective", example: "Maingat ka ha!", category: "Description" },
+                { tagalog: "Makakain", english: "Can eat", type: "verb", example: "Makakain ako ng marami.", category: "Action" },
+                { tagalog: "Makapal", english: "Thick", type: "adjective", example: "Makapal ang libro.", category: "Description" },
+                { tagalog: "Makati", english: "Itchy", type: "adjective", example: "Makati ang sugat.", category: "Health" },
+                { tagalog: "Makikita", english: "Will see", type: "verb", example: "Makikita ko siya bukas.", category: "Action" },
+                { tagalog: "Makinis", english: "Smooth", type: "adjective", example: "Makinis ang balat niya.", category: "Description" },
+                { tagalog: "Makulay", english: "Colorful", type: "adjective", example: "Makulay ang damit.", category: "Description" },
+                { tagalog: "Malakas", english: "Strong, Loud", type: "adjective", example: "Malakas ang ulan.", category: "Description" },
+                { tagalog: "Malaki", english: "Big, Large", type: "adjective", example: "Malaki ang bahay.", category: "Description" },
+                { tagalog: "Malaki", english: "Grew up", type: "verb", example: "Malaki na ang anak ko.", category: "Life" },
+                { tagalog: "Malaman", english: "Meaty, Substantial", type: "adjective", example: "Malaman ang ulam.", category: "Food" },
+                { tagalog: "Malambot", english: "Soft", type: "adjective", example: "Malambot ang unan.", category: "Description" },
+                { tagalog: "Malamig", english: "Cold", type: "adjective", example: "Malamig ang tubig.", category: "Description" },
+                { tagalog: "Malayo", english: "Far", type: "adjective", example: "Malayo pa ba?", category: "Location" },
+                { tagalog: "Maliit", english: "Small", type: "adjective", example: "Maliit ang aso.", category: "Description" },
+                { tagalog: "Maling", english: "Wrong", type: "adjective", example: "Maling sagot yan.", category: "Description" },
+                { tagalog: "Malinaw", english: "Clear", type: "adjective", example: "Malinaw ang tubig.", category: "Description" },
+                { tagalog: "Malinis", english: "Clean", type: "adjective", example: "Malinis ang bahay.", category: "Description" },
+                { tagalog: "Malungkot", english: "Sad", type: "adjective", example: "Malungkot ako.", category: "Emotion" },
+                { tagalog: "Maluwag", english: "Loose, Spacious", type: "adjective", example: "Maluwag ang damit.", category: "Description" },
+                { tagalog: "Mamaya", english: "Later", type: "adverb", example: "Mamaya na lang.", category: "Time" },
+                { tagalog: "Mang", english: "Mister (title)", type: "noun", example: "Mang Juan kumusta!", category: "Title" },
+                { tagalog: "Mani", english: "Peanut", type: "noun", example: "Masarap ang mani.", category: "Food" },
+                { tagalog: "Manok", english: "Chicken", type: "noun", example: "Luto na ang manok.", category: "Food" },
+                { tagalog: "Mapa", english: "Map", type: "noun", example: "Tingnan mo ang mapa.", category: "Object" },
+                { tagalog: "Marahil", english: "Perhaps, Maybe", type: "adverb", example: "Marahil bukas.", category: "Expression" },
+                { tagalog: "Marami", english: "Many, Much", type: "adjective", example: "Marami akong trabaho.", category: "Quantifier" },
+                { tagalog: "Maraming", english: "Many, Much", type: "adjective", example: "Maraming salamat!", category: "Quantifier" },
+                { tagalog: "Marunong", english: "Know how to", type: "adjective", example: "Marunong akong lumangoy.", category: "Skill" },
+                { tagalog: "Masama", english: "Bad, Mean", type: "adjective", example: "Masama ang loob ko.", category: "Description" },
+                { tagalog: "Masarap", english: "Delicious, Pleasant", type: "adjective", example: "Masarap ang pagkain.", category: "Description" },
+                { tagalog: "Masaya", english: "Happy", type: "adjective", example: "Masaya ako ngayon.", category: "Emotion" },
+                { tagalog: "Masikip", english: "Tight, Crowded", type: "adjective", example: "Masikip ang damit.", category: "Description" },
+                { tagalog: "Mataas", english: "Tall, High", type: "adjective", example: "Mataas ang bundok.", category: "Description" },
+                { tagalog: "Mata", english: "Eye", type: "noun", example: "Ang ganda ng mata mo.", category: "Body" },
+                { tagalog: "Mataba", english: "Fat", type: "adjective", example: "Mataba ang pusa.", category: "Description" },
+                { tagalog: "Matagal", english: "Long time", type: "adjective", example: "Matagal na yan.", category: "Time" },
+                { tagalog: "Matalik", english: "Close (friend)", type: "adjective", example: "Matalik kong kaibigan.", category: "Person" },
+                { tagalog: "Matamis", english: "Sweet", type: "adjective", example: "Matamis ang mangga.", category: "Taste" },
+                { tagalog: "Matanda", english: "Old, Elder", type: "adjective", example: "Matanda na ako.", category: "Description" },
+                { tagalog: "Matapang", english: "Brave, Strong", type: "adjective", example: "Matapang siya.", category: "Description" },
+                { tagalog: "Matigas", english: "Hard, Stubborn", type: "adjective", example: "Matigas ang ulo mo.", category: "Description" },
+                { tagalog: "Matipid", english: "Thrifty", type: "adjective", example: "Matipid siya.", category: "Description" },
+                { tagalog: "Matuto", english: "Learn", type: "verb", example: "Matuto ka nga.", category: "Mental" },
+                { tagalog: "May", english: "Have, There is", type: "verb", example: "May pera ka ba?", category: "Possession" },
+                { tagalog: "Meron", english: "There is, Have", type: "verb", example: "Meron akong pera.", category: "Possession" },
+                { tagalog: "Mesa", english: "Table", type: "noun", example: "Nasa mesa yan.", category: "Object" },
+                { tagalog: "Minsan", english: "Sometimes, Once", type: "adverb", example: "Minsan lang yan.", category: "Time" },
+                { tagalog: "Mura", english: "Cheap, Curse", type: "adjective", example: "Mura lang yan.", category: "Description" },
+                { tagalog: "Mundo", english: "World", type: "noun", example: "Malaki ang mundo.", category: "Place" },
+                { tagalog: "Mura", english: "Cheap", type: "adjective", example: "Mura ang presyo.", category: "Description" },
+                { tagalog: "Musik", english: "Music", type: "noun", example: "Maganda ang musik.", category: "Music" }
+            ],
+            N: [
+                { tagalog: "Na", english: "Already, Now", type: "particle", example: "Tapos na.", category: "Particle" },
+                { tagalog: "Nag-aaral", english: "Studying", type: "verb", example: "Nag-aaral ako.", category: "Action" },
+                { tagalog: "Naghihintay", english: "Waiting", type: "verb", example: "Naghihintay ako.", category: "Action" },
+                { tagalog: "Nakakainis", english: "Annoying", type: "adjective", example: "Nakakainis ka!", category: "Emotion" },
+                { tagalog: "Nakakalungkot", english: "Saddening", type: "adjective", example: "Nakakalungkot naman.", category: "Emotion" },
+                { tagalog: "Nakakatakot", english: "Scary", type: "adjective", example: "Nakakatakot ang pelikula.", category: "Emotion" },
+                { tagalog: "Nakakatuwa", english: "Amusing, Funny", type: "adjective", example: "Nakakatuwa ka!", category: "Emotion" },
+                { tagalog: "Nakita", english: "Saw, Seen", type: "verb", example: "Nakita ko siya.", category: "Action" },
+                { tagalog: "Nakikinig", english: "Listening", type: "verb", example: "Nakikinig ako sa musika.", category: "Action" },
+                { tagalog: "Naglalakad", english: "Walking", type: "verb", example: "Naglalakad ako.", category: "Action" },
+                { tagalog: "Nagluluto", english: "Cooking", type: "verb", example: "Nagluluto siya.", category: "Action" },
+                { tagalog: "Naiintindihan", english: "Understanding", type: "verb", example: "Naiintindihan mo ba?", category: "Mental" },
+                { tagalog: "Nais", english: "Desire, Want", type: "verb", example: "Nais kong umuwi.", category: "Emotion" },
+                { tagalog: "Nakatulog", english: "Fell asleep", type: "verb", example: "Nakatulog ako.", category: "Action" },
+                { tagalog: "Nakuha", english: "Got, Obtained", type: "verb", example: "Nakuha ko na.", category: "Action" },
+                { tagalog: "Naligaw", english: "Got lost", type: "verb", example: "Naligaw ako.", category: "Action" },
+                { tagalog: "Naman", english: "Also, Too", type: "particle", example: "Ako naman!", category: "Particle" },
+                { tagalog: "Namin", english: "Our, Ours (exclusive)", type: "pronoun", example: "Bahay namin yan.", category: "Pronoun" },
+                { tagalog: "Nanalo", english: "Won", type: "verb", example: "Nanalo kami!", category: "Action" },
+                { tagalog: "Nanay", english: "Mom, Mother", type: "noun", example: "Nanay ko yan.", category: "Family" },
+                { tagalog: "Nandito", english: "Here", type: "adverb", example: "Nandito ako.", category: "Location" },
+                { tagalog: "Nandiyan", english: "There", type: "adverb", example: "Nandiyan ba siya?", category: "Location" },
+                { tagalog: "Nandoon", english: "Over there", type: "adverb", example: "Nandoon sila.", category: "Location" },
+                { tagalog: "Nang", english: "When, So that", type: "conjunction", example: "Dumating siya nang gabi.", category: "Connector" },
+                { tagalog: "Nanggaling", english: "Came from", type: "verb", example: "Nanggaling ako sa mall.", category: "Action" },
+                { tagalog: "Nangyari", english: "Happened", type: "verb", example: "Ano ang nangyari?", category: "Event" },
+                { tagalog: "Napakaganda", english: "Very beautiful", type: "adjective", example: "Napakaganda niya!", category: "Description" },
+                { tagalog: "Naririto", english: "Here (formal)", type: "adverb", example: "Naririto ang regalo.", category: "Location" },
+                { tagalog: "Nasaan", english: "Where is", type: "adverb", example: "Nasaan ka?", category: "Question" },
+                { tagalog: "Natin", english: "Our, Ours (inclusive)", type: "pronoun", example: "Bahay natin ito.", category: "Pronoun" },
+                { tagalog: "Natulog", english: "Slept", type: "verb", example: "Natulog na ako.", category: "Action" },
+                { tagalog: "Nawala", english: "Lost, Disappeared", type: "verb", example: "Nawala ang susi.", category: "Action" },
+                { tagalog: "Nga", english: "(emphasis particle)", type: "particle", example: "Sabi ko nga!", category: "Particle" },
+                { tagalog: "Ngayon", english: "Now, Today", type: "adverb", example: "Ngayon na!", category: "Time" },
+                { tagalog: "Ngipin", english: "Tooth, Teeth", type: "noun", example: "Puti ang ngipin mo.", category: "Body" },
+                { tagalog: "Ngiti", english: "Smile", type: "noun", example: "Ang ganda ng ngiti mo!", category: "Expression" },
+                { tagalog: "Ngunit", english: "But, However", type: "conjunction", example: "Ngunit hindi ako pumunta.", category: "Connector" },
+                { tagalog: "Nilagang", english: "Boiled", type: "adjective", example: "Nilagang saging.", category: "Food" },
+                { tagalog: "Ninang", english: "Godmother", type: "noun", example: "Ninang ko siya.", category: "Family" },
+                { tagalog: "Ninong", english: "Godfather", type: "noun", example: "Ninong ko si Tito.", category: "Family" },
+                { tagalog: "Niyakap", english: "Hugged", type: "verb", example: "Niyakap niya ako.", category: "Action" },
+                { tagalog: "Nood", english: "Watch", type: "verb", example: "Nood tayo ng sine.", category: "Action" },
+                { tagalog: "Numero", english: "Number", type: "noun", example: "Ano ang numero mo?", category: "Math" },
+                { tagalog: "Nuno", english: "Ancestor, Dwarf", type: "noun", example: "Respeto sa nuno.", category: "Spiritual" }
+            ],
+            O: [
+                { tagalog: "Oo", english: "Yes", type: "interjection", example: "Oo, tama ka.", category: "Expression" },
+                { tagalog: "Okey", english: "Okay", type: "interjection", example: "Okey lang yan.", category: "Expression" },
+                { tagalog: "Opo", english: "Yes (respectful)", type: "interjection", example: "Opo, sasama po ako.", category: "Respect" },
+                { tagalog: "Orange", english: "Orange (fruit)", type: "noun", example: "Masarap ang orange.", category: "Food" },
+                { tagalog: "Oras", english: "Time, Hour", type: "noun", example: "Anong oras na?", category: "Time" },
+                { tagalog: "Ospital", english: "Hospital", type: "noun", example: "Nasa ospital siya.", category: "Place" }
+            ],
+            P: [
+                { tagalog: "Pa", english: "Still, Yet, More", type: "particle", example: "Gusto mo pa?", category: "Particle" },
+                { tagalog: "Paa", english: "Foot, Leg", type: "noun", example: "Masakit ang paa ko.", category: "Body" },
+                { tagalog: "Paalam", english: "Goodbye, Permission", type: "noun", example: "Paalam na.", category: "Expression" },
+                { tagalog: "Pabango", english: "Perfume", type: "noun", example: "Mabango ang pabango mo.", category: "Object" },
+                { tagalog: "Paborito", english: "Favorite", type: "noun", example: "Paborito kong kanta.", category: "Preference" },
+                { tagalog: "Pagasa", english: "Hope", type: "noun", example: "May pagasa pa.", category: "Emotion" },
+                { tagalog: "Pagkain", english: "Food", type: "noun", example: "Masarap ang pagkain.", category: "Food" },
+                { tagalog: "Pag-ibig", english: "Love", type: "noun", example: "Ang pag-ibig ay walang hanggan.", category: "Emotion" },
+                { tagalog: "Paglalakbay", english: "Journey", type: "noun", example: "Mahaba ang paglalakbay.", category: "Travel" },
+                { tagalog: "Pagsamba", english: "Worship", type: "noun", example: "Oras ng pagsamba.", category: "Spiritual" },
+                { tagalog: "Pagsinta", english: "Love (romantic)", type: "noun", example: "Tunay na pagsinta.", category: "Emotion" },
+                { tagalog: "Pagsusulit", english: "Exam, Test", type: "noun", example: "May pagsusulit bukas.", category: "Education" },
+                { tagalog: "Pahirap", english: "Difficulty, Hardship", type: "noun", example: "Maraming pahirap.", category: "Emotion" },
+                { tagalog: "Pahinga", english: "Rest", type: "noun", example: "Magpahinga ka muna.", category: "Action" },
+                { tagalog: "Pakiramdam", english: "Feeling", type: "noun", example: "Ano ang pakiramdam mo?", category: "Emotion" },
+                { tagalog: "Pakiusap", english: "Request, Plea", type: "noun", example: "Isa lang ang pakiusap ko.", category: "Action" },
+                { tagalog: "Palad", english: "Palm (hand)", type: "noun", example: "Nasa palad mo.", category: "Body" },
+                { tagalog: "Palagi", english: "Always", type: "adverb", example: "Palagi ka rito.", category: "Time" },
+                { tagalog: "Palayok", english: "Clay pot", type: "noun", example: "Luto sa palayok.", category: "Object" },
+                { tagalog: "Paligid", english: "Surroundings, Around", type: "noun", example: "Linisin ang paligid.", category: "Location" },
+                { tagalog: "Palipat-lipat", english: "Moving around", type: "verb", example: "Palipat-lipat siya.", category: "Action" },
+                { tagalog: "Palo", english: "Hit, Spank", type: "verb", example: "Huwag kang manalo.", category: "Action" },
+                { tagalog: "Paltos", english: "Awkward", type: "adjective", example: "Paltos ang sitwasyon.", category: "Description" },
+                { tagalog: "Pamilya", english: "Family", type: "noun", example: "Mahal ko ang pamilya ko.", category: "Family" },
+                { tagalog: "Pampaganda", english: "Beautifier", type: "noun", example: "Gamit ang pampaganda.", category: "Object" },
+                { tagalog: "Pang", english: "For (linking word)", type: "particle", example: "Pang-araw-araw na gawain.", category: "Particle" },
+                { tagalog: "Pangako", english: "Promise", type: "noun", example: "Tuparin mo ang pangako.", category: "Action" },
+                { tagalog: "Pangalan", english: "Name", type: "noun", example: "Ano ang pangalan mo?", category: "Identity" },
+                { tagalog: "Pangarap", english: "Dream, Ambition", type: "noun", example: "Ano ang pangarap mo?", category: "Emotion" },
+                { tagalog: "Panginoon", english: "Lord, Master", type: "noun", example: "Panginoon natin.", category: "Spiritual" },
+                { tagalog: "Pantalon", english: "Pants", type: "noun", example: "Bago ang pantalon ko.", category: "Clothing" },
+                { tagalog: "Pansit", english: "Noodles", type: "noun", example: "Masarap ang pansit.", category: "Food" },
+                { tagalog: "Pantry", english: "Pantry", type: "noun", example: "Nasa pantry ang pagkain.", category: "Place" },
+                { tagalog: "Papel", english: "Paper", type: "noun", example: "Kumuha ng papel.", category: "Object" },
+                { tagalog: "Para", english: "For, To", type: "preposition", example: "Para sa'yo ito.", category: "Connector" },
+                { tagalog: "Parang", english: "Like, Seems", type: "conjunction", example: "Parang totoo.", category: "Expression" },
+                { tagalog: "Pareho", english: "Same", type: "adjective", example: "Pareho tayo.", category: "Description" },
+                { tagalog: "Paroon", english: "Go there", type: "verb", example: "Paroon ka na.", category: "Action" },
+                { tagalog: "Pasa", english: "Bruise, Pass", type: "noun", example: "May pasa ako.", category: "Health" },
+                { tagalog: "Pasahe", english: "Fare", type: "noun", example: "Magkano ang pasahe?", category: "Finance" },
+                { tagalog: "Pasalubong", english: "Gift from travel", type: "noun", example: "May pasalubong ka ba?", category: "Object" },
+                { tagalog: "Pasensya", english: "Patience, Sorry", type: "noun", example: "Pasensya na.", category: "Expression" },
+                { tagalog: "Pasok", english: "Enter, Go in", type: "verb", example: "Pasok ka na.", category: "Action" },
+                { tagalog: "Patawad", english: "Forgiveness", type: "noun", example: "Humingi ng patawad.", category: "Emotion" },
+                { tagalog: "Patay", english: "Dead, Off", type: "adjective", example: "Patay na ang ilaw.", category: "State" },
+                { tagalog: "Patungo", english: "Heading to", type: "preposition", example: "Patungo sa bahay.", category: "Direction" },
+                { tagalog: "Paurong", english: "Backward", type: "adverb", example: "Paurong ang takbo.", category: "Direction" },
+                { tagalog: "Payat", english: "Thin, Skinny", type: "adjective", example: "Payat siya.", category: "Description" },
+                { tagalog: "Pera", english: "Money", type: "noun", example: "Wala akong pera.", category: "Finance" },
+                { tagalog: "Pero", english: "But", type: "conjunction", example: "Pero ayaw ko.", category: "Connector" },
+                { tagalog: "Pila", english: "Line, Queue", type: "noun", example: "Pumila ka.", category: "Action" },
+                { tagalog: "Pilak", english: "Silver", type: "noun", example: "Mahal ang pilak.", category: "Object" },
+                { tagalog: "Pilipinas", english: "Philippines", type: "noun", example: "Ganda ng Pilipinas.", category: "Place" },
+                { tagalog: "Pilit", english: "Force", type: "verb", example: "Huwag mong pilitin.", category: "Action" },
+                { tagalog: "Pinggan", english: "Plate", type: "noun", example: "Hugasan mo ang pinggan.", category: "Object" },
+                { tagalog: "Pinto", english: "Door", type: "noun", example: "Isara mo ang pinto.", category: "Object" },
+                { tagalog: "Piso", english: "Peso (currency)", type: "noun", example: "Lima-piso lang.", category: "Finance" },
+                { tagalog: "Pitong", english: "Seven", type: "number", example: "Pitong araw.", category: "Number" },
+                { tagalog: "Piyesa", english: "Piece", type: "noun", example: "Isang piyesa lang.", category: "Quantifier" },
+                { tagalog: "Plano", english: "Plan", type: "noun", example: "Ano ang plano mo?", category: "Action" },
+                { tagalog: "Po", english: "(respect marker)", type: "particle", example: "Salamat po.", category: "Respect" },
+                { tagalog: "Propesyon", english: "Procession", type: "noun", example: "Sumama sa propesyon.", category: "Event" },
+                { tagalog: "Prutas", english: "Fruit", type: "noun", example: "Kumain ng prutas.", category: "Food" },
+                { tagalog: "Pula", english: "Red", type: "adjective", example: "Pula ang rosas.", category: "Color" },
+                { tagalog: "Pulis", english: "Police", type: "noun", example: "Tumawag ng pulis.", category: "Person" },
+                { tagalog: "Pumunta", english: "Went, Go", type: "verb", example: "Pumunta siya sa mall.", category: "Action" },
+                { tagalog: "Puno", english: "Tree, Full", type: "noun", example: "Mataas ang puno.", category: "Nature" },
+                { tagalog: "Punta", english: "Go", type: "verb", example: "Punta ka dito.", category: "Action" },
+                { tagalog: "Puri", english: "Praise, Honor", type: "noun", example: "Puri sa Diyos.", category: "Spiritual" },
+                { tagalog: "Pusa", english: "Cat", type: "noun", example: "Cute ang pusa.", category: "Animal" },
+                { tagalog: "Puso", english: "Heart", type: "noun", example: "Nasa puso mo ako.", category: "Body" },
+                { tagalog: "Pusohan", english: "Have a crush", type: "verb", example: "Pinupusohan kita.", category: "Emotion" },
+                { tagalog: "Putik", english: "Mud", type: "noun", example: "Madumi ang putik.", category: "Nature" },
+                { tagalog: "Puti", english: "White", type: "adjective", example: "Puti ang bulaklak.", category: "Color" },
+                { tagalog: "Puto", english: "Rice cake", type: "noun", example: "Masarap ang puto.", category: "Food" },
+                { tagalog: "Pwede", english: "Can, May", type: "verb", example: "Pwede ba?", category: "Modal" }
+            ],
+            Q: [
+                { tagalog: "Queue", english: "Line up, Queue", type: "noun", example: "Mahaba ang queue.", category: "Action" },
+                { tagalog: "Queso", english: "Cheese", type: "noun", example: "Masarap ang queso.", category: "Food" }
+            ],
+            R: [
+                { tagalog: "Radio", english: "Radio", type: "noun", example: "Pakinggan mo ang radio.", category: "Technology" },
+                { tagalog: "Regalo", english: "Gift, Present", type: "noun", example: "Ano ang regalo mo?", category: "Object" },
+                { tagalog: "Relo", english: "Watch, Clock", type: "noun", example: "Mahal ang relo.", category: "Object" },
+                { tagalog: "Reyna", english: "Queen", type: "noun", example: "Maganda ang reyna.", category: "Person" },
+                { tagalog: "Rosas", english: "Rose", type: "noun", example: "Pula ang rosas.", category: "Nature" }
+            ],
+            S: [
+                { tagalog: "Saan", english: "Where", type: "adverb", example: "Saan ka pupunta?", category: "Question" },
+                { tagalog: "Sabihin", english: "Tell, Say", type: "verb", example: "Sabihin mo sa kanya.", category: "Action" },
+                { tagalog: "Sabi", english: "Say, Said", type: "verb", example: "Ano ang sabi niya?", category: "Action" },
+                { tagalog: "Sabon", english: "Soap", type: "noun", example: "Gamit ang sabon.", category: "Object" },
+                { tagalog: "Saging", english: "Banana", type: "noun", example: "Matamis ang saging.", category: "Food" },
+                { tagalog: "Sahod", english: "Salary, Wage", type: "noun", example: "May sahod ka na ba?", category: "Finance" },
+                { tagalog: "Sakay", english: "Ride, Board", type: "verb", example: "Sumakay tayo ng bus.", category: "Action" },
+                { tagalog: "Sakit", english: "Pain, Sick", type: "noun", example: "Masakit ang ulo ko.", category: "Health" },
+                { tagalog: "Saklaw", english: "Coverage, Scope", type: "noun", example: "Malaki ang saklaw.", category: "Abstract" },
+                { tagalog: "Saksakan", english: "Outlet, Socket", type: "noun", example: "Isaksak mo dyan.", category: "Object" },
+                { tagalog: "Sakto", english: "Exact, Just right", type: "adjective", example: "Sakto lang yan.", category: "Description" },
+                { tagalog: "Salamat", english: "Thank you", type: "interjection", example: "Salamat sa tulong mo!", category: "Expression" },
+                { tagalog: "Salamin", english: "Mirror, Eyeglasses", type: "noun", example: "Tingnan mo sa salamin.", category: "Object" },
+                { tagalog: "Salita", english: "Word, Speech", type: "noun", example: "Ano ang salita mo?", category: "Communication" },
+                { tagalog: "Salo", english: "Catch", type: "verb", example: "Saluhan mo yan.", category: "Action" },
+                { tagalog: "Sama", english: "Come with, Bad", type: "verb", example: "Sama ka sa akin.", category: "Action" },
+                { tagalog: "Samahan", english: "Accompany, Group", type: "verb", example: "Samahan mo ako.", category: "Action" },
+                { tagalog: "Samantala", english: "Meanwhile", type: "adverb", example: "Samantala, kumain tayo.", category: "Time" },
+                { tagalog: "Sampung", english: "Ten", type: "number", example: "Sampung piso.", category: "Number" },
+                { tagalog: "Sana", english: "I hope, Hopefully", type: "adverb", example: "Sana makarating ka.", category: "Wish" },
+                { tagalog: "Sandali", english: "Moment, Wait", type: "noun", example: "Sandali lang!", category: "Time" },
+                { tagalog: "Sangkap", english: "Ingredient", type: "noun", example: "Ano ang sangkap?", category: "Food" },
+                { tagalog: "Sapatos", english: "Shoes", type: "noun", example: "Ganda ng sapatos mo.", category: "Clothing" },
+                { tagalog: "Sariling", english: "Own", type: "adjective", example: "Sariling sikap.", category: "Possession" },
+                { tagalog: "Sawa", english: "Tired of, Python", type: "adjective", example: "Sawa na ako.", category: "Emotion" },
+                { tagalog: "Saya", english: "Happy, Joy", type: "noun", example: "Nakakatuwa ang saya!", category: "Emotion" },
+                { tagalog: "Sayaw", english: "Dance", type: "noun", example: "Magsayaw tayo!", category: "Action" },
+                { tagalog: "Sibuyas", english: "Onion", type: "noun", example: "Iris mo ang sibuyas.", category: "Food" },
+                { tagalog: "Sigaw", english: "Shout, Scream", type: "noun", example: "Huwag kang sumigaw.", category: "Action" },
+                { tagalog: "Sige", english: "Go ahead, Okay", type: "interjection", example: "Sige na!", category: "Expression" },
+                { tagalog: "Sigurado", english: "Sure, Certain", type: "adjective", example: "Sigurado ka ba?", category: "Description" },
+                { tagalog: "Sila", english: "They, Them", type: "pronoun", example: "Sila ang nag-imbita.", category: "Pronoun" },
+                { tagalog: "Silid", english: "Room", type: "noun", example: "Nasa silid ako.", category: "Place" },
+                { tagalog: "Silya", english: "Chair", type: "noun", example: "Umupo ka sa silya.", category: "Object" },
+                { tagalog: "Simbahan", english: "Church", type: "noun", example: "Pumunta kami sa simbahan.", category: "Place" },
+                { tagalog: "Simula", english: "Beginning, Start", type: "noun", example: "Simula pa lang.", category: "Time" },
+                { tagalog: "Singkong", english: "Cassava", type: "noun", example: "Masarap ang singkong.", category: "Food" },
+                { tagalog: "Sino", english: "Who", type: "pronoun", example: "Sino ka?", category: "Question" },
+                { tagalog: "Sira", english: "Broken, Damaged", type: "adjective", example: "Sira ang TV.", category: "Description" },
+                { tagalog: "Sisidlan", english: "Container", type: "noun", example: "Lagyan ng sisidlan.", category: "Object" },
+                { tagalog: "Siya", english: "He, She", type: "pronoun", example: "Siya ang kaibigan ko.", category: "Pronoun" },
+                { tagalog: "Sobra", english: "Too much, Excess", type: "adjective", example: "Sobra na yan.", category: "Description" },
+                { tagalog: "Soda", english: "Soda", type: "noun", example: "Gusto ko ng soda.", category: "Food" },
+                { tagalog: "Solusyon", english: "Solution", type: "noun", example: "Ano ang solusyon?", category: "Abstract" },
+                { tagalog: "Sukat", english: "Measurement, Size", type: "noun", example: "Ano ang sukat mo?", category: "Description" },
+                { tagalog: "Sulyap", english: "Glance", type: "noun", example: "Isang sulyap lang.", category: "Action" },
+                { tagalog: "Sumakay", english: "Rode, Boarded", type: "verb", example: "Sumakay ako ng jeep.", category: "Action" },
+                { tagalog: "Sumama", english: "Went with", type: "verb", example: "Sumama siya sa amin.", category: "Action" },
+                { tagalog: "Sumasayaw", english: "Dancing", type: "verb", example: "Sumasayaw sila.", category: "Action" },
+                { tagalog: "Sundo", english: "Pick up", type: "verb", example: "Sunduin mo ako.", category: "Action" },
+                { tagalog: "Sunog", english: "Fire, Burned", type: "noun", example: "May sunog!", category: "Event" },
+                { tagalog: "Suot", english: "Wear, Worn", type: "verb", example: "Ano ang suot mo?", category: "Action" },
+                { tagalog: "Suplado", english: "Snob, Unfriendly", type: "adjective", example: "Suplado siya.", category: "Description" },
+                { tagalog: "Suporta", english: "Support", type: "noun", example: "Salamat sa suporta.", category: "Action" },
+                { tagalog: "Suko", english: "Surrender, Give up", type: "verb", example: "Huwag kang sumuko.", category: "Action" },
+                { tagalog: "Sulat", english: "Write, Letter", type: "verb", example: "Sulat ka sa akin.", category: "Action" },
+                { tagalog: "Susi", english: "Key", type: "noun", example: "Nawala ang susi.", category: "Object" },
+                { tagalog: "Suso", english: "Snail", type: "noun", example: "Kumain ng suso.", category: "Food" },
+                { tagalog: "Susubukan", english: "Will try", type: "verb", example: "Susubukan ko.", category: "Action" }
+            ],
+            T: [
+                { tagalog: "Taba", english: "Fat", type: "noun", example: "Tumaba ka!", category: "Description" },
+                { tagalog: "Tabing-dagat", english: "Beach", type: "noun", example: "Maganda sa tabing-dagat.", category: "Place" },
+                { tagalog: "Tahi", english: "Sew, Stitch", type: "verb", example: "Tahiin mo yan.", category: "Action" },
+                { tagalog: "Tahanan", english: "Home", type: "noun", example: "Walang katulad ng tahanan.", category: "Place" },
+                { tagalog: "Tahimik", english: "Quiet, Silent", type: "adjective", example: "Tahimik siya.", category: "Description" },
+                { tagalog: "Takbo", english: "Run", type: "verb", example: "Tumakbo ka!", category: "Action" },
+                { tagalog: "Takip", english: "Cover, Lid", type: "noun", example: "Lagyan ng takip.", category: "Object" },
+                { tagalog: "Takot", english: "Fear, Scared", type: "noun", example: "Takot ako sa dilim.", category: "Emotion" },
+                { tagalog: "Tainga", english: "Ear", type: "noun", example: "Masakit ang tainga ko.", category: "Body" },
+                { tagalog: "Tala", english: "Star, Note", type: "noun", example: "Makikita ang tala.", category: "Nature" },
+                { tagalog: "Talaga", english: "Really, Indeed", type: "adverb", example: "Talaga ba?", category: "Expression" },
+                { tagalog: "Talaga", english: "True, Real", type: "adjective", example: "Totoo talaga yan.", category: "Description" },
+                { tagalog: "Talon", english: "Jump, Waterfall", type: "verb", example: "Tumalon ka!", category: "Action" },
+                { tagalog: "Tama", english: "Right, Correct", type: "adjective", example: "Tama ka!", category: "Description" },
+                { tagalog: "Tamad", english: "Lazy", type: "adjective", example: "Tamad siya.", category: "Description" },
+                { tagalog: "Tamang", english: "Correct, Proper", type: "adjective", example: "Tamang sagot.", category: "Description" },
+                { tagalog: "Tanaw", english: "View, See", type: "noun", example: "Ganda ng tanaw.", category: "Action" },
+                { tagalog: "Tanghali", english: "Noon", type: "noun", example: "Tanghali na.", category: "Time" },
+                { tagalog: "Tanggap", english: "Accept, Receive", type: "verb", example: "Tanggapin mo na.", category: "Action" },
+                { tagalog: "Tangkad", english: "Height", type: "noun", example: "Ang tangkad mo!", category: "Description" },
+                { tagalog: "Tangkay", english: "Stalk, Stem", type: "noun", example: "Putol ang tangkay.", category: "Nature" },
+                { tagalog: "Tanong", english: "Question, Ask", type: "noun", example: "May tanong ako.", category: "Communication" },
+                { tagalog: "Tao", english: "Person, Human", type: "noun", example: "Mabuti ang tao.", category: "Person" },
+                { tagalog: "Taon", english: "Year", type: "noun", example: "Ilang taon ka na?", category: "Time" },
+                { tagalog: "Tapos", english: "Finish, Then", type: "adverb", example: "Tapos na.", category: "Time" },
+                { tagalog: "Tara", english: "Let's go", type: "interjection", example: "Tara na!", category: "Expression" },
+                { tagalog: "Tatay", english: "Father", type: "noun", example: "Mabait ang tatay ko.", category: "Family" },
+                { tagalog: "Tatlong", english: "Three", type: "number", example: "Tatlong araw.", category: "Number" },
+                { tagalog: "Tawa", english: "Laugh, Laughter", type: "noun", example: "Ang lakas ng tawa mo.", category: "Emotion" },
+                { tagalog: "Tawag", english: "Call", type: "verb", example: "Tumawag ka sa akin.", category: "Action" },
+                { tagalog: "Tawanan", english: "Laugh at", type: "verb", example: "Huwag mong tawanan.", category: "Action" },
+                { tagalog: "Tayo", english: "We, Us (inclusive)", type: "pronoun", example: "Tayo na!", category: "Pronoun" },
+                { tagalog: "Tenga", english: "Ear", type: "noun", example: "Linisin mo ang tenga mo.", category: "Body" },
+                { tagalog: "Telepono", english: "Telephone", type: "noun", example: "Saan ang telepono?", category: "Technology" },
+                { tagalog: "Tela", english: "Fabric, Cloth", type: "noun", example: "Maganda ang tela.", category: "Object" },
+                { tagalog: "Tiis", english: "Endure, Bear", type: "verb", example: "Tiisin mo lang.", category: "Action" },
+                { tagalog: "Tikim", english: "Taste, Try", type: "verb", example: "Tikman mo ito.", category: "Action" },
+                { tagalog: "Tinapay", english: "Bread", type: "noun", example: "Bili ng tinapay.", category: "Food" },
+                { tagalog: "Tingin", english: "Look, Opinion", type: "verb", example: "Tingin mo sa akin.", category: "Action" },
+                { tagalog: "Tindahan", english: "Store, Shop", type: "noun", example: "Pumunta sa tindahan.", category: "Place" },
+                { tagalog: "Tira", english: "Leftover, Shoot", type: "noun", example: "Meron pang tira.", category: "Food" },
+                { tagalog: "Tita", english: "Aunt", type: "noun", example: "Tita ko siya.", category: "Family" },
+                { tagalog: "Tito", english: "Uncle", type: "noun", example: "Tito ko si Pedro.", category: "Family" },
+                { tagalog: "Titulo", english: "Title", type: "noun", example: "Ano ang titulo?", category: "Abstract" },
+                { tagalog: "Tiyan", english: "Stomach, Belly", type: "noun", example: "Masakit ang tiyan ko.", category: "Body" },
+                { tagalog: "Totoo", english: "True, Real", type: "adjective", example: "Totoo ba yan?", category: "Description" },
+                { tagalog: "Trabaho", english: "Work, Job", type: "noun", example: "Marami akong trabaho.", category: "Work" },
+                { tagalog: "Tren", english: "Train", type: "noun", example: "Sumakay ng tren.", category: "Transport" },
+                { tagalog: "Trenta", english: "Thirty", type: "number", example: "Trenta anyos na ako.", category: "Number" },
+                { tagalog: "Tsinelas", english: "Slippers", type: "noun", example: "Nasaan ang tsinelas?", category: "Clothing" },
+                { tagalog: "Tsismis", english: "Gossip", type: "noun", example: "Huwag kang makinig sa tsismis.", category: "Communication" },
+                { tagalog: "Tsokolate", english: "Chocolate", type: "noun", example: "Masarap ang tsokolate.", category: "Food" },
+                { tagalog: "Tubig", english: "Water", type: "noun", example: "Inumin mo ang tubig.", category: "Nature" },
+                { tagalog: "Tubo", english: "Pipe, Profit", type: "noun", example: "Sira ang tubo.", category: "Object" },
+                { tagalog: "Tulog", english: "Sleep", type: "verb", example: "Tulog na ako.", category: "Action" },
+                { tagalog: "Tulong", english: "Help", type: "noun", example: "Salamat sa tulong mo.", category: "Action" },
+                { tagalog: "Tukso", english: "Temptation, Tease", type: "noun", example: "Huwag kang tuksuhin.", category: "Action" },
+                { tagalog: "Tulay", english: "Bridge", type: "noun", example: "Tumawid sa tulay.", category: "Place" },
+                { tagalog: "Tuloy", english: "Continue, Come in", type: "verb", example: "Tuloy ka lang.", category: "Action" },
+                { tagalog: "Tumpak", english: "Accurate, Precise", type: "adjective", example: "Tumpak ang sagot.", category: "Description" },
+                { tagalog: "Tuwing", english: "Every time", type: "adverb", example: "Tuwing umaga.", category: "Time" }
+            ],
+            U: [
+                { tagalog: "Ubo", english: "Cough", type: "noun", example: "May ubo ako.", category: "Health" },
+                { tagalog: "Uhaw", english: "Thirsty", type: "adjective", example: "Uhaw na ako.", category: "Feeling" },
+                { tagalog: "Ulan", english: "Rain", type: "noun", example: "Malakas ang ulan.", category: "Weather" },
+                { tagalog: "Ulap", english: "Cloud", type: "noun", example: "Madaming ulap.", category: "Weather" },
+                { tagalog: "Ulat", english: "Report", type: "noun", example: "Magbigay ng ulat.", category: "Communication" },
+                { tagalog: "Uling", english: "Charcoal", type: "noun", example: "Itim ang uling.", category: "Object" },
+                { tagalog: "Ulit", english: "Again, Repeat", type: "adverb", example: "Ulitin mo yan.", category: "Action" },
+                { tagalog: "Uliran", english: "Model, Example", type: "noun", example: "Siya ang uliran.", category: "Person" },
+                { tagalog: "Ulo", english: "Head", type: "noun", example: "Masakit ang ulo ko.", category: "Body" },
+                { tagalog: "Umaga", english: "Morning", type: "noun", example: "Magandang umaga!", category: "Time" },
+                { tagalog: "Umalis", english: "Left, Departed", type: "verb", example: "Umalis na siya.", category: "Action" },
+                { tagalog: "Umamin", english: "Confess, Admit", type: "verb", example: "Umamin ka na.", category: "Action" },
+                { tagalog: "Umaraw", english: "Sunny", type: "verb", example: "Umaraw na.", category: "Weather" },
+                { tagalog: "Umaasa", english: "Hoping, Relying", type: "verb", example: "Umaasa ako sa'yo.", category: "Emotion" },
+                { tagalog: "Umibig", english: "Loved, Fell in love", type: "verb", example: "Umibig ako sa kanya.", category: "Emotion" },
+                { tagalog: "Uminom", english: "Drank", type: "verb", example: "Uminom ako ng tubig.", category: "Action" },
+                { tagalog: "Umoo", english: "Agreed, Said yes", type: "verb", example: "Umoo siya.", category: "Action" },
+                { tagalog: "Umupo", english: "Sat down", type: "verb", example: "Umupo ka muna.", category: "Action" },
+                { tagalog: "Umuulan", english: "Raining", type: "verb", example: "Umuulan ngayon.", category: "Weather" },
+                { tagalog: "Umuwi", english: "Went home", type: "verb", example: "Umuwi na ako.", category: "Action" },
+                { tagalog: "Unang", english: "First", type: "adjective", example: "Unang beses ko to.", category: "Order" },
+                { tagalog: "Unti-unti", english: "Slowly, Gradually", type: "adverb", example: "Unti-unti lang.", category: "Description" },
+                { tagalog: "Unat", english: "Stretch", type: "verb", example: "Umunat muna ako.", category: "Action" },
+                { tagalog: "Upa", english: "Rent", type: "noun", example: "Magkano ang upa?", category: "Finance" },
+                { tagalog: "Upuan", english: "Seat, Chair", type: "noun", example: "Walang upuan.", category: "Object" },
+                { tagalog: "Usap", english: "Talk, Conversation", type: "verb", example: "Mag-usap tayo.", category: "Action" },
+                { tagalog: "Usapan", english: "Discussion, Agreement", type: "noun", example: "Ano ang usapan?", category: "Communication" },
+                { tagalog: "Usisa", english: "Investigate, Pry", type: "verb", example: "Huwag kang umisisa.", category: "Action" },
+                { tagalog: "Usok", english: "Smoke", type: "noun", example: "Maraming usok.", category: "Object" },
+                { tagalog: "Utang", english: "Debt, Owe", type: "noun", example: "May utang ako.", category: "Finance" },
+                { tagalog: "Utak", english: "Brain", type: "noun", example: "Gumamit ng utak!", category: "Body" },
+                { tagalog: "Utos", english: "Order, Command", type: "noun", example: "Sundin mo ang utos.", category: "Action" },
+                { tagalog: "Uwi", english: "Go home", type: "verb", example: "Uwi na tayo.", category: "Action" }
+            ],
+            V: [
+                { tagalog: "Vaccine", english: "Vaccine", type: "noun", example: "Kumuha ng vaccine.", category: "Health" },
+                { tagalog: "Video", english: "Video", type: "noun", example: "Panoorin mo ang video.", category: "Technology" },
+                { tagalog: "Vitamins", english: "Vitamins", type: "noun", example: "Uminom ng vitamins.", category: "Health" }
+            ],
+            W: [
+                { tagalog: "Wagi", english: "Win, Victory", type: "noun", example: "Panalo ang wagi.", category: "Event" },
+                { tagalog: "Wala", english: "None, Nothing", type: "pronoun", example: "Wala akong pera.", category: "Expression" },
+                { tagalog: "Walang", english: "Without, No", type: "adjective", example: "Walang tubig.", category: "Negation" },
+                { tagalog: "Walis", english: "Broom", type: "noun", example: "Kumuha ng walis.", category: "Object" },
+                { tagalog: "Walo", english: "Eight", type: "number", example: "Walo na tayo.", category: "Number" },
+                { tagalog: "Walong", english: "Eight (modifier)", type: "number", example: "Walong taon.", category: "Number" },
+                { tagalog: "Wasto", english: "Correct, Right", type: "adjective", example: "Wasto ba yan?", category: "Description" },
+                { tagalog: "Wifi", english: "WiFi, Wireless internet", type: "noun", example: "Mabagal ang wifi.", category: "Technology" },
+                { tagalog: "Wika", english: "Language", type: "noun", example: "Ang Filipino ay ating wika.", category: "Abstract" }
+            ],
+            X: [
+                { tagalog: "Xerox", english: "Photocopy", type: "noun", example: "Pa-xerox mo yan.", category: "Technology" },
+                { tagalog: "Xylophone", english: "Xylophone", type: "noun", example: "Tumugtog ng xylophone.", category: "Music" }
+            ],
+            Y: [
+                { tagalog: "Yabang", english: "Boastful, Arrogant", type: "adjective", example: "Yabang mo naman!", category: "Description" },
+                { tagalog: "Yakap", english: "Hug, Embrace", type: "noun", example: "Bigyan mo ako ng yakap.", category: "Action" },
+                { tagalog: "Yaman", english: "Wealth, Rich", type: "noun", example: "Maraming yaman.", category: "Finance" },
+                { tagalog: "Yan", english: "That", type: "pronoun", example: "Ano yan?", category: "Demonstrative" },
+                { tagalog: "Yari", english: "Made of, Done", type: "verb", example: "Yari ka kay nanay!", category: "Expression" },
+                { tagalog: "Yelo", english: "Ice", type: "noun", example: "Malamig ang yelo.", category: "Object" },
+                { tagalog: "Yero", english: "Galvanized iron", type: "noun", example: "Yero ang bubong.", category: "Object" },
+                { tagalog: "Yumaman", english: "Became rich", type: "verb", example: "Yumaman siya.", category: "Finance" },
+                { tagalog: "Yumao", english: "Died, Passed away", type: "verb", example: "Yumao na siya.", category: "Life" },
+                { tagalog: "Yung", english: "The, That (informal)", type: "determiner", example: "Yung libro ko.", category: "Demonstrative" }
+            ],
+            Z: [
+                { tagalog: "Zero", english: "Zero", type: "number", example: "Zero ang score mo.", category: "Number" },
+                { tagalog: "Zoom", english: "Zoom (app/meeting)", type: "noun", example: "May Zoom meeting tayo.", category: "Technology" }
+            ]
+        };
+
+        // Generate alphabet navigation
+        const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+        const alphabetNav = document.getElementById('alphabetNav');
+        const content = document.getElementById('content');
+
+        alphabet.forEach(letter => {
+            const btn = document.createElement('button');
+            btn.textContent = letter;
+            btn.onclick = () => {
+                const section = document.getElementById(`letter-${letter}`);
+                if (section) {
+                    section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            };
+            alphabetNav.appendChild(btn);
+        });
+
+        // Render dictionary
+        let totalWords = 0;
+        Object.keys(dictionaryData).sort().forEach(letter => {
+            const section = document.createElement('div');
+            section.className = 'letter-section';
+            section.id = `letter-${letter}`;
+
+            const header = document.createElement('div');
+            header.className = 'letter-header';
+            header.textContent = letter;
+            section.appendChild(header);
+
+            dictionaryData[letter].forEach(word => {
+                totalWords++;
+                const card = document.createElement('div');
+                card.className = 'word-card';
+                
+                card.innerHTML = `
+                    <div class="word-tagalog">${word.tagalog}</div>
+                    <div class="word-english">${word.english}</div>
+                    <div class="word-type">${word.type}</div>
+                    ${word.example ? `<div class="word-example">"${word.example}"</div>` : ''}
+                    <span class="category-badge">${word.category}</span>
+                `;
+                
+                section.appendChild(card);
+            });
+
+            content.appendChild(section);
+        });
+
+        // Update word count
+        document.getElementById('wordCount').textContent = totalWords;
+
+        // Add touch feedback
+        document.querySelectorAll('.word-card').forEach(card => {
+            card.addEventListener('touchstart', function() {
+                this.style.transform = 'scale(0.98)';
+            });
+            card.addEventListener('touchend', function() {
+                this.style.transform = 'scale(1)';
+            });
+        });
+    </script>
+</body>
+</html>
